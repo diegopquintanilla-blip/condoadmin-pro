@@ -137,19 +137,19 @@ export default function HomePage() {
 
       <section id="plataforma" className="border-b border-slate-200 bg-white">
         <div className="mx-auto grid max-w-7xl items-center gap-10 px-6 py-18 sm:px-8 lg:grid-cols-[.9fr_1.1fr] lg:gap-20 lg:py-24">
-          <div className="relative overflow-hidden rounded-[1.6rem] bg-[#dbe6e7] shadow-lg shadow-slate-200/60">
+          <div className="relative overflow-hidden rounded-[1.6rem] bg-[#e9f4f6] shadow-xl shadow-slate-200/70">
             <div
-              className="h-72 bg-cover bg-center brightness-[1.32] saturate-[1.12] contrast-[.92] sm:h-[27rem]"
+              className="h-72 bg-cover bg-center brightness-[1.04] saturate-[1.06] sm:h-[27rem]"
               role="img"
-              aria-label="Edificios residenciales modernos"
+              aria-label="Edificio residencial contemporáneo de fachada clara bajo cielo azul"
               style={{
-                backgroundImage: "url('https://images.unsplash.com/photo-1545324418-cc1a3fa10c00?w=1200&q=85')",
-                backgroundPosition: 'center 42%',
+                backgroundImage: "url('https://images.unsplash.com/photo-1754765297352-c63d9713895d?auto=format&fit=crop&w=1400&q=85')",
+                backgroundPosition: 'center 46%',
               }}
             />
-            <div className="absolute bottom-5 left-5 right-5 rounded-2xl border border-white/40 bg-[#10283e]/75 p-5 text-white shadow-lg backdrop-blur-sm">
-              <p className="text-xs font-bold uppercase tracking-[.18em] text-[#b8f1ea]">Nuestra propuesta</p>
-              <p className="mt-2 text-xl font-extrabold leading-snug">Menos dispersión. Más control de la gestión.</p>
+            <div className="absolute bottom-4 left-4 right-4 rounded-2xl border border-white/80 bg-white/90 p-4 text-[#14243b] shadow-[0_12px_40px_rgba(20,36,59,.12)] backdrop-blur-md sm:bottom-5 sm:left-5 sm:right-auto sm:max-w-[82%] sm:p-5">
+              <p className="text-xs font-extrabold uppercase tracking-[.18em] text-[#167e86]">Nuestra propuesta</p>
+              <p className="mt-2 text-lg font-extrabold leading-snug sm:text-xl">Menos dispersión. Más control de la gestión.</p>
             </div>
           </div>
           <div>
