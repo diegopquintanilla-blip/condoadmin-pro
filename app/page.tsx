@@ -137,9 +137,20 @@ export default function HomePage() {
 
       <section id="plataforma" className="border-b border-slate-200 bg-white">
         <div className="mx-auto grid max-w-7xl items-center gap-10 px-6 py-18 sm:px-8 lg:grid-cols-[.9fr_1.1fr] lg:gap-20 lg:py-24">
-          <div className="relative overflow-hidden rounded-[1.6rem] bg-[#dbe6e7]">
-            <div className="h-72 bg-cover bg-center sm:h-[27rem]" role="img" aria-label="Edificios residenciales modernos" style={{backgroundImage:"url('https://images.unsplash.com/photo-1545324418-cc1a3fa10c00?w=1200&q=85')"}} />
-            <div className="absolute bottom-5 left-5 right-5 rounded-2xl border border-white/30 bg-[#10283e]/90 p-5 text-white backdrop-blur-sm"><p className="text-xs font-bold uppercase tracking-[.18em] text-[#9de4db]">Nuestra propuesta</p><p className="mt-2 text-xl font-extrabold">Menos dispersión. Más control de la gestión.</p></div>
+          <div className="relative overflow-hidden rounded-[1.6rem] bg-[#dbe6e7] shadow-lg shadow-slate-200/60">
+            <div
+              className="h-72 bg-cover bg-center brightness-[1.32] saturate-[1.12] contrast-[.92] sm:h-[27rem]"
+              role="img"
+              aria-label="Edificios residenciales modernos"
+              style={{
+                backgroundImage: "url('https://images.unsplash.com/photo-1545324418-cc1a3fa10c00?w=1200&q=85')",
+                backgroundPosition: 'center 42%',
+              }}
+            />
+            <div className="absolute bottom-5 left-5 right-5 rounded-2xl border border-white/40 bg-[#10283e]/75 p-5 text-white shadow-lg backdrop-blur-sm">
+              <p className="text-xs font-bold uppercase tracking-[.18em] text-[#b8f1ea]">Nuestra propuesta</p>
+              <p className="mt-2 text-xl font-extrabold leading-snug">Menos dispersión. Más control de la gestión.</p>
+            </div>
           </div>
           <div>
             <SectionHeading eyebrow="Tecnología que simplifica" title="La administración necesita información clara, no más tareas manuales." description="CondominPro ayuda a organizar los procesos cotidianos de edificios y condominios desde un entorno digital, con información accesible para los equipos responsables." />
