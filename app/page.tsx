@@ -10,6 +10,11 @@ import {
   ArrowRight,
   Building2,
   CalendarCheck,
+  BarChart3,
+  Clock3,
+  Sparkles,
+  UserRoundCheck,
+  ChevronRight,
   CheckCircle2,
   ClipboardList,
   FileText,
@@ -69,6 +74,9 @@ export default function HomePage() {
             <a href="#beneficios" className="transition hover:text-[#1f4b7a]">
               Beneficios
             </a>
+            <a href="#como-funciona" className="transition hover:text-[#1f4b7a]">
+              Cómo funciona
+            </a>
             <a href="#modulos" className="transition hover:text-[#1f4b7a]">
               Módulos
             </a>
@@ -105,10 +113,10 @@ export default function HomePage() {
               <ShieldCheck className="h-4 w-4" /> Tecnología para comunidades mejor gestionadas
             </div>
             <h1 className="max-w-2xl text-4xl font-extrabold leading-[1.13] tracking-tight sm:text-5xl lg:text-[3.65rem]">
-              Toda la gestión de tu condominio. <span className="text-cyan-300">En un solo lugar.</span>
+              Tu edificio merece una <span className="text-cyan-300">gestión más clara.</span>
             </h1>
             <p className="mt-7 max-w-xl text-base leading-8 text-slate-300 sm:text-lg">
-              Centraliza inmuebles, residentes, recibos, incidencias y comunicados. Una experiencia más ordenada para administradoras, juntas directivas y comunidades residenciales.
+              Organiza la administración de edificios y condominios desde una sola plataforma. Más visibilidad sobre cobranzas, residentes, incidencias y comunicaciones, sin depender de archivos dispersos.
             </p>
             <div className="mt-9 flex flex-wrap gap-3">
               <Link href="/demo" className="inline-flex items-center justify-center gap-2 rounded-xl bg-cyan-400 px-6 py-3.5 text-sm font-extrabold text-[#071a32] shadow-lg shadow-cyan-950/20 transition hover:bg-cyan-300">
@@ -192,6 +200,44 @@ export default function HomePage() {
         </div>
       </section>
 
+
+      <section id="enfoque" className="relative overflow-hidden bg-[#071d34] text-white">
+        <div className="absolute -right-20 -top-24 h-80 w-80 rounded-full bg-cyan-500/10 blur-3xl" aria-hidden="true"/>
+        <div className="relative mx-auto grid max-w-7xl items-center gap-12 px-6 py-20 lg:grid-cols-[.85fr_1.15fr] lg:py-24">
+          <div>
+            <p className="text-xs font-extrabold uppercase tracking-[.2em] text-cyan-300">Una nueva forma de administrar</p>
+            <h2 className="mt-5 text-3xl font-extrabold leading-tight sm:text-4xl">Tecnología que aporta <span className="text-cyan-300">orden, transparencia y seguimiento.</span></h2>
+            <p className="mt-6 leading-8 text-slate-300">La administración de una comunidad requiere decisiones oportunas y datos confiables. CondominPro reúne procesos cotidianos en un espacio digital para que el equipo administrador trabaje con mayor claridad.</p>
+            <Link href="/demo" className="mt-8 inline-flex items-center gap-2 font-bold text-cyan-200 transition hover:text-white">Conoce la experiencia digital <ArrowRight className="h-4 w-4"/></Link>
+          </div>
+          <div className="grid gap-4 sm:grid-cols-2">
+            <article className="rounded-[1.5rem] border border-white/10 bg-white/[.06] p-6 backdrop-blur-sm"><WalletCards className="h-8 w-8 text-cyan-300"/><h3 className="mt-5 text-lg font-bold">Mayor claridad financiera</h3><p className="mt-3 text-sm leading-7 text-slate-300">Recibos y pagos reportados reunidos para facilitar el seguimiento de cobranza.</p></article>
+            <article className="rounded-[1.5rem] border border-white/10 bg-white/[.06] p-6 backdrop-blur-sm"><ClipboardList className="h-8 w-8 text-cyan-300"/><h3 className="mt-5 text-lg font-bold">Operaciones organizadas</h3><p className="mt-3 text-sm leading-7 text-slate-300">Incidencias y tareas administrativas en un entorno común de consulta.</p></article>
+            <article className="rounded-[1.5rem] border border-white/10 bg-white/[.06] p-6 backdrop-blur-sm"><Users className="h-8 w-8 text-cyan-300"/><h3 className="mt-5 text-lg font-bold">Información conectada</h3><p className="mt-3 text-sm leading-7 text-slate-300">Residentes e inmuebles asociados a su respectiva comunidad.</p></article>
+            <article className="rounded-[1.5rem] border border-white/10 bg-white/[.06] p-6 backdrop-blur-sm"><ShieldCheck className="h-8 w-8 text-cyan-300"/><h3 className="mt-5 text-lg font-bold">Accesos por función</h3><p className="mt-3 text-sm leading-7 text-slate-300">Roles de usuario para separar responsabilidades administrativas.</p></article>
+          </div>
+        </div>
+      </section>
+
+      <section id="como-funciona" className="bg-[#f0f5f9]">
+        <div className="mx-auto max-w-7xl px-6 py-20 lg:py-24">
+          <div className="grid gap-8 lg:grid-cols-[.8fr_1.2fr] lg:items-end">
+            <div>
+              <p className="text-xs font-extrabold uppercase tracking-[.2em] text-[#087c9e]">Cómo funciona</p>
+              <h2 className="mt-4 text-3xl font-extrabold leading-tight tracking-tight text-[#0b2446] sm:text-4xl">De la información dispersa a una operación más organizada.</h2>
+            </div>
+            <p className="max-w-2xl text-base leading-8 text-slate-600">Un flujo práctico para que administradoras y juntas directivas mantengan el control sin perder visibilidad de lo importante.</p>
+          </div>
+          <div className="mt-12 grid gap-5 md:grid-cols-3">
+            {[
+              {number:'01',title:'Configura tu comunidad',detail:'Organiza condominios, unidades inmobiliarias y perfiles de acceso en un mismo lugar.'},
+              {number:'02',title:'Centraliza la gestión',detail:'Registra información administrativa, cobranzas reportadas e incidencias de la operación.'},
+              {number:'03',title:'Consulta y da seguimiento',detail:'Revisa estados y antecedentes para responder con mayor claridad a tu comunidad.'},
+            ].map(step=><article key={step.number} className="rounded-[1.6rem] border border-slate-200 bg-white p-7 shadow-[0_15px_45px_-35px_rgba(11,36,70,.5)]"><span className="text-4xl font-black tracking-tight text-[#087c9e]">{step.number}</span><h3 className="mt-6 text-xl font-extrabold text-[#0b2446]">{step.title}</h3><p className="mt-3 text-sm leading-7 text-slate-600">{step.detail}</p></article>)}
+          </div>
+        </div>
+      </section>
+
       <section id="modulos" className="mx-auto max-w-7xl px-6 py-20">
         <div className="max-w-3xl">
           <p className="text-sm font-bold uppercase tracking-wide text-[#1f4b7a]">
@@ -247,6 +293,24 @@ export default function HomePage() {
         </div>
       </section>
 
+
+      <section id="para-quien" className="border-t border-slate-200 bg-white">
+        <div className="mx-auto max-w-7xl px-6 py-20 lg:py-24">
+          <div className="max-w-3xl"><p className="text-xs font-extrabold uppercase tracking-[.2em] text-[#087c9e]">Pensado para quienes gestionan</p><h2 className="mt-4 text-3xl font-extrabold tracking-tight text-[#0b2446] sm:text-4xl">Una plataforma, distintos tipos de comunidad.</h2><p className="mt-4 leading-8 text-slate-600">La tecnología es más útil cuando se adapta al trabajo real de cada administración.</p></div>
+          <div className="mt-10 grid gap-5 md:grid-cols-3">
+            <div className="rounded-3xl border border-slate-200 bg-[#f5f8fb] p-7"><Building2 className="h-9 w-9 text-[#087c9e]"/><h3 className="mt-5 text-xl font-bold text-[#0b2446]">Edificios residenciales</h3><p className="mt-3 text-sm leading-7 text-slate-600">Organiza departamentos, propietarios, incidencias y cobros administrativos.</p></div>
+            <div className="rounded-3xl border border-slate-200 bg-[#f5f8fb] p-7"><Users className="h-9 w-9 text-[#087c9e]"/><h3 className="mt-5 text-xl font-bold text-[#0b2446]">Condominios y asociaciones</h3><p className="mt-3 text-sm leading-7 text-slate-600">Centraliza unidades y comunicaciones para comunidades de distintos tamaños.</p></div>
+            <div className="rounded-3xl border border-slate-200 bg-[#f5f8fb] p-7"><BarChart3 className="h-9 w-9 text-[#087c9e]"/><h3 className="mt-5 text-xl font-bold text-[#0b2446]">Empresas administradoras</h3><p className="mt-3 text-sm leading-7 text-slate-600">Consulta información por condominio y asigna funciones a tu equipo.</p></div>
+          </div>
+        </div>
+      </section>
+      <section className="bg-[#0b2446] text-white">
+        <div className="mx-auto flex max-w-7xl flex-col items-start justify-between gap-6 px-6 py-12 lg:flex-row lg:items-center">
+          <div><p className="text-xs font-bold uppercase tracking-[.18em] text-cyan-300">Conoce CondominPro</p><h2 className="mt-3 text-2xl font-extrabold sm:text-3xl">Explora la plataforma antes de tomar una decisión.</h2><p className="mt-2 text-sm text-slate-300">Demo de funcionalidades sin registro y contacto directo para conocer la solución.</p></div>
+          <div className="flex flex-wrap gap-3"><Link href="/demo" className="rounded-xl bg-cyan-400 px-5 py-3 font-bold text-[#071a32] transition hover:bg-cyan-300">Explorar la demo</Link><a href="#contacto" className="rounded-xl border border-white/30 px-5 py-3 font-bold text-white transition hover:bg-white/10">Solicitar información</a></div>
+        </div>
+      </section>
+
       <section aria-labelledby="soluciones-heading" className="border-t border-slate-200 bg-white">
         <div className="mx-auto max-w-7xl px-6 py-16">
           <h2 id="soluciones-heading" className="text-3xl font-extrabold text-slate-950">Soluciones para cada comunidad</h2>
@@ -270,15 +334,13 @@ export default function HomePage() {
         <div className="rounded-[2rem] bg-[#1f4b7a] p-8 text-white shadow-2xl shadow-slate-300/40 lg:p-12">
           <div className="grid gap-10 lg:grid-cols-[1fr_0.8fr] lg:items-center">
             <div>
-              <h2 className="text-4xl font-extrabold tracking-tight">
-                Lleva la administración de tu condominio a una plataforma
-                moderna
+              <p className="mb-4 text-xs font-bold uppercase tracking-[.18em] text-cyan-200">Conversemos sobre tu comunidad</p>
+              <h2 className="text-3xl font-extrabold tracking-tight sm:text-4xl">
+                Dale a tu equipo una forma más clara de administrar.
               </h2>
 
               <p className="mt-4 max-w-2xl text-lg leading-8 text-white/80">
-                Condomin-Pro está preparado para adaptarse a condominios de
-                playa, edificios residenciales, asociaciones de propietarios y
-                administradoras.
+                Conoce cómo CondominPro puede ayudarte a centralizar información administrativa, organizar tareas y consultar cobranzas y comunicados desde la nube.
               </p>
             </div>
 
