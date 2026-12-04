@@ -2,7 +2,6 @@ name: CondoAdmin recovery validation
 on:
   push:
     branches: [main]
-    paths: ['.github/workflows/recovery-verify.yml']
   pull_request:
     branches: [main]
   workflow_dispatch:
@@ -18,8 +17,6 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-        with:
-          ref: recovery/condoadmin-v2
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
