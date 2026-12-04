@@ -36,10 +36,10 @@ export default async function OperacionesPage({params,searchParams}:{params:Prom
   return '/operaciones/'+key+'?'+p.toString()
  }
  if(key==='comunicados'){
-  const result=current?await db.from('comunicados').select('id,titulo,descripcion,estado').eq('condominio_id',current).order('created_at',{ascending:false}).limit(100):{data:[],error:null}
+  const result=current?await db.from('comunicados').select('id,titulo,contenido,estado').eq('condominio_id',current).order('created_at',{ascending:false}).limit(100):{data:[],error:null}
   return <main className="mx-auto max-w-7xl space-y-6">
    <header className="rounded-[28px] bg-gradient-to-r from-[#0b2446] to-[#087c9e] p-8 text-white"><Link href="/dashboard" className="text-sky-100">← Dashboard</Link><h1 className="mt-4 text-3xl font-extrabold">{titles[key]}</h1></header>
-   {result.error?<p role="alert" className="rounded-xl bg-red-50 p-5">No se pudieron cargar comunicados.</p>:current?<OperacionesGestion modulo="comunicados" condominio={current} role={role} items={(result.data??[]).map(x=>({id:String(x.id),titulo:String(x.titulo),descripcion:x.descripcion,estado:x.estado}))}/>:null}
+   {result.error?<p role="alert" className="rounded-xl bg-red-50 p-5">No se pudieron cargar comunicados.</p>:current?<OperacionesGestion modulo="comunicados" condominio={current} role={role} items={(result.data??[]).map(x=>({id:String(x.id),titulo:String(x.titulo),descripcion:x.contenido,estado:x.estado}))}/>:null}
   </main>
  }
  const base=current?db.from(key).select('id,titulo,descripcion,estado,prioridad,fecha_programada',{count:'exact'}).eq('condominio_id',current):null
