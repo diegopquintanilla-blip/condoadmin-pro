@@ -74,7 +74,7 @@ begin
   ) into v_result;
   return v_result;
 end
-$function$
+$function$;
 
 
 CREATE OR REPLACE FUNCTION public.portal_vincular_propietario(p_propietario uuid)
@@ -121,7 +121,7 @@ begin
   where propietario_id=v_prop.id and user_id<>v_target and activo;
   return 'ACCESO_PROPIETARIO_VINCULADO';
 end
-$function$
+$function$;
 
 
 revoke all on function public.portal_vincular_propietario(uuid) from public,anon,authenticated;
