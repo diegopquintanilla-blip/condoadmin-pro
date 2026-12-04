@@ -66,6 +66,7 @@ export default async function FinanzasPage({searchParams}:{searchParams:Promise<
    })}</div>
    <div className="flex flex-wrap items-center gap-3">
     {canEdit&&periodo<=mesActual&&<Link href={'/finanzas/cierre?'+scope} className="rounded-xl border border-sky-200 bg-white px-4 py-2 text-sm font-bold text-sky-900 hover:bg-sky-50">Ver cierre mensual</Link>}
+    {canEdit&&<Link href={'/finanzas/cartera?condominio='+encodeURIComponent(current)} className="rounded-xl bg-[#0b4775] px-4 py-2 text-sm font-bold text-white hover:bg-sky-900">Cartera gerencial y presupuesto</Link>}
     <Link href={conciliacion} className="text-sm font-bold text-sky-800 underline">Ver conciliación del periodo</Link>
    </div>
   </section>}
