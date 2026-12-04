@@ -1,0 +1,24 @@
+{
+  "expo": {
+    "name": "CondominPro",
+    "slug": "condominpro-mobile",
+    "scheme": "condominpro",
+    "version": "0.1.0",
+    "orientation": "portrait",
+    "userInterfaceStyle": "light",
+    "newArchEnabled": true,
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "com.condominpro.app"
+    },
+    "android": {
+      "package": "com.condominpro.app",
+      "adaptiveIcon": {
+        "backgroundColor": "#0b2446"
+      }
+    },
+    "plugins": [
+      "expo-secure-store"
+    ]
+  }
+}
