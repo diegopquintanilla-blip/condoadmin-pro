@@ -102,7 +102,7 @@ export default function App(){
  const pagos=portal?.pagos??[]
  const avisos=portal?.comunicados??[]
  return <SafeAreaView style={styles.flex}>
-  <StatusBar barStyle="light-content" backgroundColor="#0b2446"/>
+  <StatusBar barStyle="light-content"/>
   <View style={styles.appHeader}>
    <View><Text style={styles.headerEyebrow}>CONDOMINPRO MÓVIL</Text><Text style={styles.headerTitle}>Mi comunidad</Text></View>
    <Pressable accessibilityLabel="Cerrar sesión" onPress={()=>void signOut()} style={styles.logout}><Text style={styles.logoutText}>Salir</Text></Pressable>
