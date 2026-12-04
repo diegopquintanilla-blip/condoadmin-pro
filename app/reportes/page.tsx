@@ -44,7 +44,7 @@ export default async function ReportesPage({searchParams}:{searchParams:Promise<
   </div>:null}
   {report.error?<p role="alert" className="rounded-xl border border-red-200 bg-red-50 p-5 text-red-800">No fue posible generar el informe. No se muestran cifras estimadas. Verifica permisos y conexión.</p>:null}
   {data?<>
-   <div className="flex flex-wrap justify-between gap-3"><div className="flex items-center gap-2 text-sm text-sky-900"><ShieldCheck size={18}/><span>Datos del condominio autorizado</span></div><ExportarReporte data={data} condominio={names.get(id)||'Condominio'}/></div>
+   <div className="flex flex-wrap justify-between gap-3"><div className="flex items-center gap-2 text-sm text-sky-900"><ShieldCheck size={18}/><span>Datos del condominio autorizado</span></div><ExportarReporte data={data} condominio={names.get(id??'')||'Condominio'}/></div>
    <section aria-labelledby="finanzas" className="space-y-3">
     <h2 id="finanzas" className="flex items-center gap-2 text-xl font-bold"><TrendingUp size={21}/> Finanzas</h2>
     <dl className="grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
