@@ -88,7 +88,7 @@ export default function LoginPage(){
      <button disabled={loading||awaitingConfirmation} className="flex w-full items-center justify-center gap-3 rounded-xl bg-[#0c4678] px-5 py-3.5 font-bold text-white shadow-lg shadow-sky-900/15 transition hover:bg-sky-800 disabled:opacity-60">{loading?(register?'Registrando…':'Ingresando…'):register?(awaitingConfirmation?'Confirma tu correo':'Crear cuenta') :propietario?'Ingresar a mi propiedad':'Ingresar al panel'}<ArrowRight size={18}/></button>
     </form>
     <div className="mt-6 space-y-3 text-sm">
-     <p className="text-slate-600">{register?'¿Ya tienes cuenta?':'¿Quieres probar CondominPro?'} <button type="button" disabled={loading} onClick={()=>changeMode(!register)} className="font-semibold text-sky-800 underline underline-offset-4">{register?'Iniciar sesión':propietario?'Crear cuenta de propietario':'Crear cuenta para la demo'}</button></p>
+     <p className="text-slate-600">{register?'¿Ya tienes cuenta?':propietario?'¿Necesitas crear tu cuenta?':'¿Quieres probar CondominPro?'} <button type="button" disabled={loading} onClick={()=>changeMode(!register)} className="font-semibold text-sky-800 underline underline-offset-4">{register?'Iniciar sesión':propietario?'Crear cuenta de propietario':'Crear cuenta para la demo'}</button></p>
      <a href={propietario?'/login':'/login?destino=propietario'} className="block font-semibold text-sky-800 underline underline-offset-4">{propietario?'Acceso administrativo':'Soy propietario · Acceder a mi propiedad'}</a>
      <Link href="/demo" className="inline-block font-semibold text-sky-800 underline underline-offset-4">Explorar demo sin registro</Link>
     </div>
