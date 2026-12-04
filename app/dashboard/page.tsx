@@ -4,6 +4,7 @@ import {ArrowRight,Building2,House,Receipt,Wallet} from 'lucide-react'
 import {createSupabaseServerClient} from '@/lib/supabase/server'
 import {loadCondoDashboard} from '@/lib/dashboard/dashboard-metrics'
 import {ExecutiveDashboard} from '@/components/dashboard/ExecutiveDashboard'
+import {DashboardPriorities,type PriorityMetrics} from '@/components/dashboard/DashboardPriorities'
 import {AvisoCupo} from '@/components/planes/AvisoCupo'
 export default async function DashboardPage({searchParams}:{searchParams:Promise<{condominio?:string}>}){
  const client=await createSupabaseServerClient()
@@ -35,6 +36,27 @@ export default async function DashboardPage({searchParams}:{searchParams:Promise
  let overview:Record<string,unknown>={}
  let history:Record<string,unknown>[]=[]
  let loadFailed=false
+ const emptyPriorities:PriorityMetrics={pagosPorValidar:null,incidenciasAbiertas:null,tareasPendientes:null,tareasVencidas:null}
+ let priorities:PriorityMetrics=emptyPriorities
+ const selectedRole=memberships?.find(m=>String(m.condominio_id)===id)?.role
+ const canValidatePayments=['admin','super_admin','junta'].includes(String(selectedRole??''))
+ if(id&&!error){
+  // Conteos con HEAD: no se descargan datos personales ni movimientos financieros.
+  // null significa consulta fallida; nunca mostrar un fallo como cero pendientes.
+  const today=new Intl.DateTimeFormat('sv-SE',{timeZone:'America/Lima',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date())
+  const [incidents,tasks,due,payments]=await Promise.all([
+   client.from('incidencias').select('id',{count:'exact',head:true}).eq('condominio_id',id).in('estado',['abierta','en_proceso']),
+   client.from('tareas').select('id',{count:'exact',head:true}).eq('condominio_id',id).in('estado',['pendiente','en_proceso']),
+   client.from('tareas').select('id',{count:'exact',head:true}).eq('condominio_id',id).in('estado',['pendiente','en_proceso']).lt('fecha_programada',today),
+   canValidatePayments?client.from('pagos').select('id',{count:'exact',head:true}).eq('condominio_id',id).eq('estado','pendiente_validar'):Promise.resolve({count:null,error:null}),
+  ])
+  priorities={
+   incidenciasAbiertas:incidents.error?null:incidents.count,
+   tareasPendientes:tasks.error?null:tasks.count,
+   tareasVencidas:due.error?null:due.count,
+   pagosPorValidar:canValidatePayments&&!payments.error?payments.count:null,
+  }
+ }
  if(id&&!error){
   const now=new Date()
   const from=new Date(Date.UTC(now.getUTCFullYear(),now.getUTCMonth()-11,1)).toISOString().slice(0,10)
@@ -53,6 +75,7 @@ export default async function DashboardPage({searchParams}:{searchParams:Promise
  {cupo&&cupo.usadas>=cupo.limite?<AvisoCupo limite={cupo.limite}/>:null}
  {loadFailed?<section role="alert" className="rounded-xl border border-red-200 bg-red-50 p-5 text-sm text-red-800">No se pudieron cargar las métricas. Comprueba los permisos de Supabase.</section>:null}
  {commercialAdmin?<Link href="/administracion/prospectos" className="inline-flex rounded-xl bg-[#1f4b7a] px-5 py-3 font-bold text-white">Ver prospectos comerciales</Link>:null}
+ {id&&!error?<DashboardPriorities condominio={id} metrics={priorities} canValidatePayments={canValidatePayments}/>:null}
  <ExecutiveDashboard condominio={id} overview={overview} history={history} configured={Boolean(id&&!error&&!loadFailed)}/>
  </main>
 }
