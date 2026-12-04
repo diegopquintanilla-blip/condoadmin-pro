@@ -3,6 +3,7 @@ import {redirect} from 'next/navigation'
 import {Mail,ArrowLeft} from 'lucide-react'
 import {createSupabaseServerClient} from '@/lib/supabase/server'
 import {BoletinEditor} from '@/components/mensajeria/BoletinEditor'
+import {PublicarBoletin} from '@/components/mensajeria/PublicarBoletin'
 export default async function MensajeriaPage({searchParams}:{searchParams:Promise<{condominio?:string}>}){
  const db=await createSupabaseServerClient()
  const {data:{user}}=await db.auth.getUser()
@@ -23,7 +24,7 @@ export default async function MensajeriaPage({searchParams}:{searchParams:Promis
  {ids.length>1?<nav className="flex flex-wrap gap-2">{ids.map(id=><Link key={id} href={'?condominio='+encodeURIComponent(id)} className={'rounded-xl border px-4 py-2 text-sm '+(current===id?'bg-sky-800 text-white':'bg-white text-slate-700')}>{names.get(id)||id.slice(0,8)}</Link>)}</nav>:null}
  {!current?<p className="rounded-xl border bg-white p-5">Primero configura un condominio.</p>:null}
  {canWrite&&current?<BoletinEditor key={current} condominioId={current} recipients={owners.count??0}/>:current?<p className="rounded-xl bg-amber-50 p-5 text-sm">Solo administración y junta pueden preparar boletines.</p>:null}
- <section className="rounded-3xl border border-slate-200 bg-white p-6 shadow-sm"><h2 className="text-lg font-bold">Boletines guardados</h2><p className="mt-1 text-sm text-slate-500">Estado real de los registros. Guardar un borrador no envía correos electrónicos.</p>{drafts.error?<p role="alert" className="mt-4 text-red-700">No fue posible cargar los boletines.</p>:drafts.data?.length?<div className="mt-5 space-y-3">{drafts.data.map(x=><div key={x.id} className="flex flex-wrap justify-between gap-3 rounded-xl border border-slate-200 p-4"><strong className="text-sm">{x.titulo}</strong><span className="rounded-lg bg-slate-100 px-3 py-1 text-xs font-semibold">{x.estado||'borrador'}</span></div>)}</div>:<p className="mt-4 text-sm text-slate-500">Aún no hay boletines registrados.</p>}</section>
- <p className="text-sm text-amber-900">El envío automático requiere integrar un proveedor de correo verificado, configurar remitente y control de entregas. No está activado.</p>
+ <section className="rounded-3xl border border-slate-200 bg-white p-6 shadow-sm"><h2 className="text-lg font-bold">Boletines guardados</h2><p className="mt-1 text-sm text-slate-500">Estado real de los registros. Guardar un borrador no envía correos electrónicos.</p>{drafts.error?<p role="alert" className="mt-4 text-red-700">No fue posible cargar los boletines.</p>:drafts.data?.length?<div className="mt-5 space-y-3">{drafts.data.map(x=><div key={x.id} className="flex flex-wrap justify-between gap-3 rounded-xl border border-slate-200 p-4"><strong className="text-sm">{x.titulo}</strong><div className="flex items-center gap-3"><span className="rounded-lg bg-slate-100 px-3 py-1 text-xs font-semibold">{x.estado||'borrador'}</span>{canWrite&&String(x.estado||'borrador')==='borrador'&&current?<PublicarBoletin condominio={current} id={String(x.id)} titulo={String(x.titulo)}/>:null}</div></div>)}</div>:<p className="mt-4 text-sm text-slate-500">Aún no hay boletines registrados.</p>}</section>
+ <p className="text-sm text-amber-900">Los boletines publicados se muestran dentro del panel a los miembros autorizados del condominio. La publicación no envía correos. Para enviar boletines a direcciones externas todavía hace falta integrar y validar un proveedor de correo.</p>
  </main>
 }
