@@ -139,12 +139,14 @@ export default function HomePage() {
         <div className="mx-auto grid max-w-7xl items-center gap-10 px-6 py-18 sm:px-8 lg:grid-cols-[.9fr_1.1fr] lg:gap-20 lg:py-24">
           <div className="relative overflow-hidden rounded-[1.6rem] bg-[#e9f4f6] shadow-xl shadow-slate-200/70">
             <div
-              className="h-72 bg-cover bg-center brightness-[1.04] saturate-[1.06] sm:h-[27rem]"
+              className="h-72 bg-cover bg-center sm:h-[27rem]"
               role="img"
               aria-label="Edificio residencial contemporáneo de fachada clara bajo cielo azul"
               style={{
-                backgroundImage: "url('https://images.unsplash.com/photo-1754765297352-c63d9713895d?auto=format&fit=crop&w=1400&q=85')",
-                backgroundPosition: 'center 46%',
+                // La fotografía propia aparece en cuanto se incorpore a /public/images.
+                // La imagen anterior permanece como respaldo para evitar una sección vacía.
+                backgroundImage: "url('/images/condominpro-fachada-portada.webp'), url('https://images.unsplash.com/photo-1754765297352-c63d9713895d?auto=format&fit=crop&w=1400&q=85')",
+                backgroundPosition: 'center 38%, center 46%',
               }}
             />
             <div className="absolute bottom-4 left-4 right-4 rounded-2xl border border-white/80 bg-white/90 p-4 text-[#14243b] shadow-[0_12px_40px_rgba(20,36,59,.12)] backdrop-blur-md sm:bottom-5 sm:left-5 sm:right-auto sm:max-w-[82%] sm:p-5">
