@@ -64,7 +64,23 @@ export default function App(){
  const [portal,setPortal]=useState<Portal|null>(null)
  const [error,setError]=useState('')
  const [tab,setTab]=useState<'inicio'|'recibos'|'pagos'|'avisos'>('inicio')
+ const [cotizacion,setCotizacion]=useState<{recibo_id:string;saldo:number;moneda:string;pago_habilitado:boolean}|null>(null)
+ const [cotizando,setCotizando]=useState<string|null>(null)
+ const [cotizacionError,setCotizacionError]=useState('')
 
+ async function cotizar(reciboId:string){
+  if(cotizando)return
+  setCotizando(reciboId);setCotizacion(null);setCotizacionError('')
+  try{
+   const {data,error}=await supabase.rpc('portal_cotizar_recibo',{p_recibo:reciboId})
+   if(error||!data||data.recibo_id!==reciboId){
+    setCotizacionError('No se pudo consultar el importe. Comprueba los permisos o vuelve a intentar.')
+    return
+   }
+   setCotizacion({recibo_id:String(data.recibo_id),saldo:Number(data.saldo),moneda:String(data.moneda),pago_habilitado:Boolean(data.pago_habilitado)})
+  }catch{setCotizacionError('No se pudo conectar para consultar este recibo.')}
+  finally{setCotizando(null)}
+ }
  const load=useCallback(async()=>{
   setLoading(true);setError('')
   try{
@@ -86,7 +102,7 @@ export default function App(){
   const {data:{subscription}}=supabase.auth.onAuthStateChange((_event,next)=>{
    if(!alive)return
    setSession(next)
-   if(!next){setPortal(null);setTab('inicio')}
+   if(!next){setPortal(null);setTab('inicio');setCotizacion(null);setCotizacionError('')}
   })
   return ()=>{alive=false;subscription.unsubscribe()}
  },[])
@@ -131,7 +147,10 @@ export default function App(){
       <View style={styles.line}><Text style={styles.itemTitle}>{r.codigo??'Recibo'}</Text><Text style={styles.strong}>{money(r.saldo)}</Text></View>
       <Text style={styles.muted}>Periodo: {r.periodo??'—'} · Vencimiento: {date(r.fecha_vencimiento)}</Text>
       <Text style={styles.small}>Total: {money(r.total)} · Estado: {r.estado.replaceAll('_',' ')}</Text>
-      <Text style={styles.notice}>Pago en línea aún no habilitado</Text>
+      {Number(r.saldo)>0?<Pressable accessibilityRole="button" disabled={Boolean(cotizando)} onPress={()=>void cotizar(r.id)}
+       style={styles.quoteButton}><Text style={styles.quoteButtonText}>{cotizando===r.id?'Consultando…':'Consultar importe actualizado'}</Text></Pressable>:null}
+      {cotizacion?.recibo_id===r.id?<Text style={styles.notice}>Saldo calculado por servidor: {money(cotizacion.saldo)}. Pago en línea todavía no habilitado.</Text>:null}
+      {cotizacionError&&cotizando===null&&cotizacion?.recibo_id!==r.id?<Text style={styles.error}>{cotizacionError}</Text>:null}
      </View>)}
     </Section>:null}
     {tab==='pagos'?<Section title="Mis pagos">
@@ -189,6 +208,8 @@ const styles=StyleSheet.create({
  strong:{fontSize:15,fontWeight:'900',color:'#164a65'},
  line:{flexDirection:'row',justifyContent:'space-between',gap:12,alignItems:'center'},
  small:{fontSize:12,color:'#728194'},notice:{fontSize:12,color:'#ad6b17',fontWeight:'700'},
+ quoteButton:{marginTop:9,backgroundColor:'#e9f4f8',paddingVertical:11,paddingHorizontal:13,borderRadius:10,alignItems:'center'},
+ quoteButtonText:{fontWeight:'800',color:'#0b627f',fontSize:12},
  bottomNav:{flexDirection:'row',backgroundColor:'white',borderTopColor:'#e1e9ee',borderTopWidth:1,padding:8},
  navItem:{flex:1,paddingVertical:11,alignItems:'center',borderRadius:12},
  navActive:{backgroundColor:'#e2f4f6'},navText:{fontSize:12,color:'#6b7c90',fontWeight:'700'},
