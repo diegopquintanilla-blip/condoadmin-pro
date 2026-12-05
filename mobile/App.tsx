@@ -67,18 +67,19 @@ export default function App(){
  const [cotizacion,setCotizacion]=useState<{recibo_id:string;saldo:number;moneda:string;pago_habilitado:boolean}|null>(null)
  const [cotizando,setCotizando]=useState<string|null>(null)
  const [cotizacionError,setCotizacionError]=useState('')
+ const [cotizacionErrorRecibo,setCotizacionErrorRecibo]=useState<string|null>(null)
 
  async function cotizar(reciboId:string){
   if(cotizando)return
-  setCotizando(reciboId);setCotizacion(null);setCotizacionError('')
+  setCotizando(reciboId);setCotizacion(null);setCotizacionError('');setCotizacionErrorRecibo(null)
   try{
    const {data,error}=await supabase.rpc('portal_cotizar_recibo',{p_recibo:reciboId})
    if(error||!data||data.recibo_id!==reciboId){
-    setCotizacionError('No se pudo consultar el importe. Comprueba los permisos o vuelve a intentar.')
+    setCotizacionErrorRecibo(reciboId);setCotizacionError('No se pudo consultar el importe. Comprueba los permisos o vuelve a intentar.')
     return
    }
    setCotizacion({recibo_id:String(data.recibo_id),saldo:Number(data.saldo),moneda:String(data.moneda),pago_habilitado:Boolean(data.pago_habilitado)})
-  }catch{setCotizacionError('No se pudo conectar para consultar este recibo.')}
+  }catch{setCotizacionErrorRecibo(reciboId);setCotizacionError('No se pudo conectar para consultar este recibo.')}
   finally{setCotizando(null)}
  }
  const load=useCallback(async()=>{
@@ -102,7 +103,7 @@ export default function App(){
   const {data:{subscription}}=supabase.auth.onAuthStateChange((_event,next)=>{
    if(!alive)return
    setSession(next)
-   if(!next){setPortal(null);setTab('inicio');setCotizacion(null);setCotizacionError('')}
+   if(!next){setPortal(null);setTab('inicio');setCotizacion(null);setCotizacionError('');setCotizacionErrorRecibo(null)}
   })
   return ()=>{alive=false;subscription.unsubscribe()}
  },[])
@@ -150,7 +151,7 @@ export default function App(){
       {Number(r.saldo)>0?<Pressable accessibilityRole="button" disabled={Boolean(cotizando)} onPress={()=>void cotizar(r.id)}
        style={styles.quoteButton}><Text style={styles.quoteButtonText}>{cotizando===r.id?'Consultando…':'Consultar importe actualizado'}</Text></Pressable>:null}
       {cotizacion?.recibo_id===r.id?<Text style={styles.notice}>Saldo calculado por servidor: {money(cotizacion.saldo)}. Pago en línea todavía no habilitado.</Text>:null}
-      {cotizacionError&&cotizando===null&&cotizacion?.recibo_id!==r.id?<Text style={styles.error}>{cotizacionError}</Text>:null}
+      {cotizacionError&&cotizacionErrorRecibo===r.id?<Text style={styles.error}>{cotizacionError}</Text>:null}
      </View>)}
     </Section>:null}
     {tab==='pagos'?<Section title="Mis pagos">
