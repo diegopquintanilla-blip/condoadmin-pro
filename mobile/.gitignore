@@ -7,3 +7,6 @@ build/
 !.env.example
 *.jks
 *.keystore
+/android/
+/ios/
+*.apk
