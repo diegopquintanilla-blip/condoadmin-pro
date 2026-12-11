@@ -5,6 +5,7 @@ import {
 } from 'react-native'
 import type {Session} from '@supabase/supabase-js'
 import {supabase} from './lib/supabase'
+import {previewAccounts,previewEnabled,previewPassword} from './lib/preview'
 
 type Unidad={condominio_id:string;inmueble_id:string;condominio:string;unidad:string}
 type Recibo={id:string;codigo:string|null;periodo:string|null;fecha_vencimiento:string|null;total:number;saldo:number;estado:string}
@@ -14,18 +15,18 @@ type Portal={unidades:Unidad[];saldo_pendiente:number;recibos:Recibo[];pagos:Pag
 const money=(n:unknown)=>new Intl.NumberFormat('es-PE',{style:'currency',currency:'PEN'}).format(Number(n??0))
 const date=(s:string|null)=>s?.slice(0,10)??'—'
 
-function Login({onLogin}:{onLogin:()=>void}){
+function Login(){
  const [email,setEmail]=useState('')
  const [password,setPassword]=useState('')
  const [busy,setBusy]=useState(false)
  const [message,setMessage]=useState('')
- async function submit(){
+ async function submit(loginEmail=email,loginPassword=password){
   if(busy)return
   setBusy(true);setMessage('')
   try{
-   const {error}=await supabase.auth.signInWithPassword({email:email.trim().toLowerCase(),password})
+   const {error}=await supabase.auth.signInWithPassword({email:loginEmail.trim().toLowerCase(),password:loginPassword})
    if(error){setMessage('No se pudo ingresar. Comprueba tu correo, contraseña y confirmación de cuenta.');return}
-   setPassword('');onLogin()
+   setPassword('')
   }catch{setMessage('No se pudo conectar. Verifica tu conexión.')}finally{setBusy(false)}
  }
  return <KeyboardAvoidingView style={styles.flex} behavior={Platform.OS==='ios'?'padding':undefined}>
@@ -35,20 +36,26 @@ function Login({onLogin}:{onLogin:()=>void}){
    <Text style={styles.subtitle}>Tu comunidad, en tus manos</Text>
    <View style={styles.panel}>
     <Text style={styles.heading}>Bienvenido a tu propiedad</Text>
-    <Text style={styles.muted}>Ingresa con la cuenta confirmada y vinculada por la administración.</Text>
+    {previewEnabled?<><Text style={styles.notice}>DEMO INTERNA · DATOS FICTICIOS · SIN COBROS</Text>
+    {previewAccounts.map(account=><Pressable key={account.email} accessibilityRole="button" disabled={busy} style={styles.quoteButton} onPress={()=>void submit(account.email,previewPassword)}>
+     <Text style={styles.quoteButtonText}>{account.edificio}</Text>
+    </Pressable>)}
+   </>:<>
+   <Text style={styles.muted}>Ingresa con la cuenta confirmada y vinculada por la administración.</Text>
     <Text style={styles.label}>Correo electrónico</Text>
     <TextInput testID="login-email" style={styles.input} keyboardType="email-address" autoCapitalize="none"
      autoCorrect={false} autoComplete="email" value={email} onChangeText={setEmail} placeholder="tu@correo.com"/>
     <Text style={styles.label}>Contraseña</Text>
     <TextInput testID="login-password" style={styles.input} autoComplete="current-password" secureTextEntry
       value={password} onChangeText={setPassword} placeholder="Tu contraseña"/>
-    {message?<Text accessibilityRole="alert" style={styles.error}>{message}</Text>:null}
-    <Pressable testID="login-submit" disabled={busy||!email.trim()||!password} onPress={()=>void submit()}
+     <Pressable testID="login-submit" disabled={busy||!email.trim()||!password} onPress={()=>void submit()}
       style={[styles.primaryButton,(busy||!email.trim()||!password)&&styles.disabled]}>
      <Text style={styles.primaryText}>{busy?'Ingresando…':'Ingresar a mi propiedad'}</Text>
     </Pressable>
+   </>}
+   {message?<Text accessibilityRole="alert" style={styles.error}>{message}</Text>:null}
    </View>
-   <Text style={styles.footer}>¿No tienes acceso? Solicita la vinculación de tu correo a la administración del condominio.</Text>
+   {!previewEnabled?<Text style={styles.footer}>¿No tienes acceso? Solicita la vinculación de tu correo a la administración del condominio.</Text>:null}
   </ScrollView>
  </KeyboardAvoidingView>
 }
@@ -60,6 +67,25 @@ function Section({title,children}:{title:string;children:React.ReactNode}){
 export default function App(){
  const [session,setSession]=useState<Session|null>(null)
  const [initializing,setInitializing]=useState(true)
+ useEffect(()=>{
+  let alive=true
+  let handledAuthEvent=false
+  void supabase.auth.getSession().then(({data})=>{if(alive&&!handledAuthEvent){setSession(data.session);setInitializing(false)}})
+    .catch(()=>{if(alive&&!handledAuthEvent){setSession(null);setInitializing(false)}})
+  const {data:{subscription}}=supabase.auth.onAuthStateChange((_event,next)=>{
+   if(!alive)return
+   handledAuthEvent=true
+   setSession(next)
+   setInitializing(false)
+  })
+  return ()=>{alive=false;subscription.unsubscribe()}
+ },[])
+ if(initializing)return <SafeAreaView style={[styles.flex,styles.center]}><ActivityIndicator size="large" color="#0d678b"/><Text style={styles.muted}>Iniciando CondominPro…</Text></SafeAreaView>
+ if(!session)return <SafeAreaView style={styles.flex}><StatusBar barStyle="dark-content"/><Login/></SafeAreaView>
+ return <OwnerPortal key={session.user.id}/>
+}
+
+function OwnerPortal(){
  const [loading,setLoading]=useState(false)
  const [portal,setPortal]=useState<Portal|null>(null)
  const [error,setError]=useState('')
@@ -96,24 +122,11 @@ export default function App(){
   }finally{setLoading(false)}
  },[])
 
- useEffect(()=>{
-  let alive=true
-  void supabase.auth.getSession().then(({data})=>{if(alive){setSession(data.session);setInitializing(false)}})
-    .catch(()=>{if(alive){setSession(null);setInitializing(false)}})
-  const {data:{subscription}}=supabase.auth.onAuthStateChange((_event,next)=>{
-   if(!alive)return
-   setSession(next)
-   if(!next){setPortal(null);setTab('inicio');setCotizacion(null);setCotizacionError('');setCotizacionErrorRecibo(null)}
-  })
-  return ()=>{alive=false;subscription.unsubscribe()}
- },[])
- useEffect(()=>{if(session?.user.id)void load()},[session?.user.id,load])
+ useEffect(()=>{void load()},[load])
  async function signOut(){
   const {error}=await supabase.auth.signOut()
   if(error)Alert.alert('Error','No se pudo cerrar la sesión. Intenta nuevamente.')
  }
- if(initializing)return <SafeAreaView style={[styles.flex,styles.center]}><ActivityIndicator size="large" color="#0d678b"/><Text style={styles.muted}>Iniciando CondominPro…</Text></SafeAreaView>
- if(!session)return <SafeAreaView style={styles.flex}><StatusBar barStyle="dark-content"/><Login onLogin={()=>void load()}/></SafeAreaView>
  const unidades=portal?.unidades??[]
  const recibos=portal?.recibos??[]
  const pagos=portal?.pagos??[]
@@ -121,7 +134,7 @@ export default function App(){
  return <SafeAreaView style={styles.flex}>
   <StatusBar barStyle="light-content"/>
   <View style={styles.appHeader}>
-   <View><Text style={styles.headerEyebrow}>CONDOMINPRO MÓVIL</Text><Text style={styles.headerTitle}>Mi comunidad</Text></View>
+   <View><Text style={styles.headerEyebrow}>{previewEnabled?'DEMO INTERNA · SIN COBROS':'CONDOMINPRO MÓVIL'}</Text><Text style={styles.headerTitle}>Mi comunidad</Text></View>
    <Pressable accessibilityLabel="Cerrar sesión" onPress={()=>void signOut()} style={styles.logout}><Text style={styles.logoutText}>Salir</Text></Pressable>
   </View>
   <ScrollView style={styles.flex} contentContainerStyle={styles.content}
@@ -150,7 +163,7 @@ export default function App(){
       <Text style={styles.small}>Total: {money(r.total)} · Estado: {r.estado.replaceAll('_',' ')}</Text>
       {Number(r.saldo)>0?<Pressable accessibilityRole="button" disabled={Boolean(cotizando)} onPress={()=>void cotizar(r.id)}
        style={styles.quoteButton}><Text style={styles.quoteButtonText}>{cotizando===r.id?'Consultando…':'Consultar importe actualizado'}</Text></Pressable>:null}
-      {cotizacion?.recibo_id===r.id?<Text style={styles.notice}>Saldo calculado por servidor: {money(cotizacion.saldo)}. Pago en línea todavía no habilitado.</Text>:null}
+      {cotizacion?.recibo_id===r.id?<Text style={styles.notice}>{previewEnabled?'Saldo simulado':'Saldo calculado por servidor'}: {money(cotizacion.saldo)}. Pago en línea todavía no habilitado.</Text>:null}
       {cotizacionError&&cotizacionErrorRecibo===r.id?<Text style={styles.error}>{cotizacionError}</Text>:null}
      </View>)}
     </Section>:null}

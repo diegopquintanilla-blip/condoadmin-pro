@@ -1,0 +1,9 @@
+{
+  "build": {
+    "android-demo": {
+      "distribution": "internal",
+      "android": { "buildType": "apk" },
+      "env": { "EXPO_PUBLIC_CONDOMINPRO_PREVIEW": "demo" }
+    }
+  }
+}

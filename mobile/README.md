@@ -3,8 +3,8 @@
 Aplicación de consulta para propietarios, separada del dashboard administrativo. Usa la misma instancia de Supabase y la RPC `portal_propietario_resumen()`. No crea usuarios o vínculos automáticamente.
 
 ## Requisitos
-- Node.js 22 LTS y npm.
-- Expo SDK 58, React Native 0.88, React 19.3.
+- Node.js 22 LTS (22.13 o superior) y npm.
+- Expo SDK 58, React Native 0.88.1, React 19.3.
 - Cuenta administradora en CondominPro para registrar **propietario activo, inmueble y correo confirmado**, y vincular el acceso.
 - Variables `EXPO_PUBLIC_SUPABASE_URL` y `EXPO_PUBLIC_SUPABASE_PUBLISHABLE_KEY` configuradas en `mobile/.env` (solo clave pública).
 - Android físico o emulador; para distribución iOS y Android, Expo EAS y cuentas respectivas de desarrollador.
@@ -12,8 +12,7 @@ Aplicación de consulta para propietarios, separada del dashboard administrativo
 ## Arranque
 ```bash
 cd mobile
-npm install
-npx expo install expo-secure-store react-native-url-polyfill
+npm ci
 cp .env.example .env
 # Completar URL y clave pública. Nunca la service_role.
 npx expo start
@@ -53,3 +52,36 @@ El retorno del checkout al teléfono **nunca** confirma pago. No habilitar el bo
 - Offline solo para datos no sensibles, con invalidación y sin cachear información de otras unidades.
 
 **Estado:** prototipo fuente agregado a GitHub. No se ejecutaron builds nativos ni pagos reales desde este entorno.
+
+
+## Demo Android sin backend
+
+La variante interna tiene un identificador de aplicación independiente. Con
+`EXPO_PUBLIC_CONDOMINPRO_PREVIEW=demo` no inicializa Supabase: inicia con dos
+propietarios ficticios y no permite registrar pagos. Sin esa variable, el cliente
+conserva el flujo de Supabase y requiere sus variables públicas.
+
+Desde `mobile/`, en macOS o Linux:
+
+```bash
+npm ci
+npm run typecheck
+npm test
+EXPO_PUBLIC_CONDOMINPRO_PREVIEW=demo npx expo prebuild --platform android --no-install
+(cd android && EXPO_PUBLIC_CONDOMINPRO_PREVIEW=demo ./gradlew assembleRelease)
+```
+
+Con JDK 21 y Android SDK configurados para la versión de React Native, el APK de
+prueba se genera en `android/app/build/outputs/apk/release/app-release.apk`.
+La firma del template es de desarrollo: no es un instalador para la tienda.
+En GitHub Actions, el workflow móvil adjunta el APK como artefacto de 7 días
+en pull requests que cambian el proyecto móvil.
+En un proyecto de Expo/EAS previamente vinculado, el perfil equivalente es
+`android-demo` (distribución interna). No utilices las credenciales de producción
+ni registres el APK en tiendas.
+
+Comprueba que Alameda solo muestre A-101 y DEMO-A-001 (S/ 145.50); cierra sesión
+y entra a Parque, que solo debe mostrar B-204 y DEMO-B-001 (S/ 278.25). Revisa
+también sus comunicados, pagos históricos simulados y la cotización sin cobro.
+Esta demo valida el recorrido de la app, no los permisos del servicio real:
+pruébalos en un proyecto Supabase de staging antes de distribuir a clientes.
